@@ -17,7 +17,9 @@
 #define PAIR_BRIGHT_RED 20
 
 
-int fire[FIRE_HEIGHT][512];
+#define FIRE_WIDTH  512
+
+int fire[FIRE_HEIGHT][FIRE_WIDTH];
 enum { MODE_BASIC, MODE_256 };
 int color_mode = MODE_BASIC;
 
@@ -34,7 +36,7 @@ void init_fire_colors()
     if (COLORS >= 256) {
         color_mode = MODE_256;
         for (int i = 0; i <= MAX_HEAT; i++) {
-            init_pair(i + 1, 16 + i, -1);
+            init_pair((short)(i + 1), (short)(16 + i), -1);
         }
     } else {
         color_mode = MODE_BASIC;
@@ -47,7 +49,7 @@ void init_fire_colors()
 
 int main(void)
 {
-    srand(time(NULL));
+    srand((unsigned)time(NULL));
     initscr();
     cbreak();
     noecho();
@@ -83,6 +85,7 @@ int main(void)
 
     while (1) {
         getmaxyx(stdscr, term_h, term_w);
+        if (term_w > FIRE_WIDTH) term_w = FIRE_WIDTH; // don't overrun the fire buffer
         int base_y = term_h - FIRE_HEIGHT;
         erase();
 

@@ -1,3 +1,8 @@
+/* MSVC flags getenv() as "unsafe"; we only read env vars, so silence it. */
+#ifdef _MSC_VER
+#define _CRT_SECURE_NO_WARNINGS
+#endif
+
 #include "terminfo.h"
 
 /*
