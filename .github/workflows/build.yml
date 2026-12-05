@@ -1,0 +1,62 @@
+name: build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libncurses-dev
+      - run: ./build-linux.sh
+      - run: python3 .github/smoke-test.py ./fireplace
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./build-macos.sh
+      - run: python3 .github/smoke-test.py ./fireplace
+
+  freebsd:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: vmactions/freebsd-vm@v1
+        with:
+          usesh: true
+          prepare: pkg install -y python3
+          run: |
+            ./build-macos.sh
+            python3 .github/smoke-test.py ./fireplace
+
+  openbsd:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: vmactions/openbsd-vm@v1
+        with:
+          usesh: true
+          prepare: |
+            pkg_add -I "$(pkg_info -Q python | grep -E '^python-3\.' | tail -1)"
+            ln -sf "$(ls /usr/local/bin/python3.* | grep -E 'python3\.[0-9]+$' | tail -1)" /usr/local/bin/python3
+          run: |
+            ./build-macos.sh
+            python3 .github/smoke-test.py ./fireplace
+
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          install: mingw-w64-x86_64-gcc mingw-w64-x86_64-ncurses mingw-w64-x86_64-pkgconf
+      - run: ./build-windows.sh
+      - run: test -f fireplace.exe
