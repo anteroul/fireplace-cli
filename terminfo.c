@@ -177,7 +177,7 @@ const char *detect_shell(void)
 const char *detect_terminal(void)
 {
     if (getenv("WT_SESSION")) return "Windows Terminal";
-    return "Windows Console (PDCurses)";
+    return "Windows Console";
 }
 #else
 const char *detect_terminal(void)

@@ -3,11 +3,7 @@
 #include "terminfo.h"
 #include <stdlib.h>
 #include <stdio.h>
-#ifdef _WIN32
-#include <curses.h>   /* PDCurses */
-#else
-#include <curses.h>   /* ncurses */
-#endif
+#include <curses.h>   /* ncurses, or PDCurses on Windows */
 #include <time.h>
 
 #define FRAME_DELAY 128000

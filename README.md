@@ -9,7 +9,7 @@ git clone https://github.com/anteroul/fireplace-cli.git
 cd fireplace-cli
 ```
 
-You need a C11 compiler and a curses library (ncurses, or PDCurses on Windows).
+You need a C11 compiler and the ncurses library.
 
 ### NixOS
 ```
@@ -42,15 +42,16 @@ FreeBSD and OpenBSD ship curses in the base system.
 ```
 
 ### Windows
-Install [MSYS2](https://www.msys2.org/), open the **MSYS2 MINGW64** shell and install the toolchain and PDCurses:
+Install [MSYS2](https://www.msys2.org/), open the **MSYS2 MINGW64** shell and install the toolchain and ncurses:
 ```
-pacman -S mingw-w64-x86_64-gcc mingw-w64-x86_64-pdcurses
+pacman -S mingw-w64-x86_64-gcc mingw-w64-x86_64-ncurses mingw-w64-x86_64-pkgconf
 ```
 Then build from the same shell:
 ```
 ./build-windows.sh
 ```
-This produces `fireplace.exe`.
+This produces `fireplace.exe`. It needs `libncursesw6.dll`, so run it from the MINGW64 shell,
+or add `C:\msys64\mingw64\bin` to your `PATH`.
 
 ## Running
 If you installed with Nix, run:
