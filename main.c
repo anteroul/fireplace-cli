@@ -129,10 +129,7 @@ int main(void)
         for (int x = 0; x < term_w; x++)
             mvaddch(term_h - 1, x, '=');
 
-        struct timespec ts;
-        ts.tv_sec = 0;
-        ts.tv_nsec = FRAME_DELAY * 1000; // microseconds → nanoseconds
-        nanosleep(&ts, NULL);
+        napms(FRAME_DELAY / 1000); // microseconds → milliseconds (portable curses sleep)
         
         mvprintw(0, 2, "Terminal: %s | Shell: %s",
             detect_terminal(),
